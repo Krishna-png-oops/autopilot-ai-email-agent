@@ -1,0 +1,215 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c6f86390-3e34-46b5-a7a9-373ff281ce71",
+      "name": "Manual Test Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cd951900-b6d4-4619-8289-45d2e0c716e2",
+              "name": "email",
+              "value": "Just checking in, no rush.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "52a620e9-9700-4e33-99bc-cb1bfef56f0c",
+      "name": "Input Email"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4dc10c36-354a-469b-9007-1b7707f10d4c",
+              "leftValue": "={{$json[\"email\"]}}",
+              "rightValue": "meet",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "f3c0c1d3-fbaa-4c72-8877-0bba57c61641",
+              "leftValue": "={{$json[\"email\"]}}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a054b741-ce07-43a3-81b8-c4492f6183c5",
+              "leftValue": "={{$json[\"email\"]}}",
+              "rightValue": "deadline",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        560,
+        144
+      ],
+      "id": "f8f179d0-f8ae-4bdc-8900-b8ea83bad3dd",
+      "name": "decision engine"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b250ddf2-cc43-45ad-a263-e2fbb9fd2bdc",
+              "name": "category",
+              "value": "Important",
+              "type": "string"
+            },
+            {
+              "id": "c91fd110-b616-4111-ba62-5067e6c5c3cc",
+              "name": "action",
+              "value": "Prioritize & Respond",
+              "type": "string"
+            },
+            {
+              "id": "0a6f06c3-a7e6-4db6-a205-3d1fecac6445",
+              "name": "response",
+              "value": "Hi,  Thank you for your message. I’ve identified this as important and will prioritize it immediately. I will get back to you shortly.  Best regards,   AI Assistant",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        688,
+        112
+      ],
+      "id": "1ab83932-8c18-4585-8ae3-5854181260ae",
+      "name": "Important Email Response"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "20cb66b2-657f-4f40-a5f7-e819fcc49d8d",
+              "name": "category",
+              "value": "Hi,  Thank you for your message. I’ve identified this as important and will prioritize it immediately. I will get back to you shortly.  Best regards,   AI Assistant",
+              "type": "string"
+            },
+            {
+              "id": "8e0efc3c-b375-4c3d-8854-00a806faedb2",
+              "name": "action",
+              "value": "Standard Reply",
+              "type": "string"
+            },
+            {
+              "id": "4b2e4e1d-b638-4dc9-a5b4-f3956848df5f",
+              "name": "response",
+              "value": "Hi,  Thank you for your email. I’ve received your message and will respond at the earliest convenience.  Best regards,   AI Assistant",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        256
+      ],
+      "id": "f590ee79-1b4c-4d6f-8085-d433549ce320",
+      "name": "Normal Email Response"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Input Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Email": {
+      "main": [
+        [
+          {
+            "node": "decision engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "decision engine": {
+      "main": [
+        [
+          {
+            "node": "Important Email Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normal Email Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d0773681-98a2-44eb-b5c0-009056f3334e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89580f4909086604a7a9313ffbaa43f94c122d426b96175e87e20a8ff210a5c8"
+  },
+  "id": "0A9rqKKZ0kFFTfQ0",
+  "tags": []
+}
